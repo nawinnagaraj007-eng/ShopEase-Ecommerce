@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>ShopEase.</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/login">Login</a>
+    </div>
+</nav>
+
+<div class="form-container">
+    <h2>Create Your Account</h2>
+
+    <p style="text-align:center; color:#6b7280;">
+        Join ShopEase and start shopping today.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create a password" required>
+
+        <button type="submit" style="width:100%;">Create Account</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Already have an account?
+        <a href="/login">Login</a>
+    </p>
+</div>
+
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
